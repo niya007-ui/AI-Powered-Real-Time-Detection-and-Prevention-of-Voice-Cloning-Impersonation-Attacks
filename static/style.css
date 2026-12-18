@@ -1,0 +1,789 @@
+/* =========================================================
+   VOICE LAB CALLER — One UI style theme
+   Light/dark switches automatically with the device's system
+   setting (prefers-color-scheme). No toggle UI is added.
+   ========================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Light (retro paper terminal) ---- */
+  --bg-color: #E8DCC0;
+  --panel-bg: #F5ECD7;
+  --card-bg: #EFE2C4;
+  --control-bg: #E2D3AE;
+
+  --accent-color: #B5651D;
+  --accent-hover: #8F4E16;
+
+  --detect-color: #B5651D;
+  --detect-hover: #8F4E16;
+
+  --danger-color: #B23A2E;
+  --danger-hover: #8C2C22;
+
+  --success-color: #3F6B3F;
+  --success-hover: #2F502F;
+
+  --text-main: #2B2417;
+  --text-muted: #6B5D42;
+
+  --border-color: #2B2417;
+  --shadow-color: rgba(43, 36, 23, 0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0A120C;
+    --panel-bg: #101C13;
+    --card-bg: #132218;
+    --control-bg: #1B2E20;
+
+    --accent-color: #4FCB7C;
+    --accent-hover: #7ADFA0;
+
+    --detect-color: #4FCB7C;
+    --detect-hover: #7ADFA0;
+
+    --danger-color: #E8A33D;
+    --danger-hover: #F2BC66;
+
+    --success-color: #4FCB7C;
+    --success-hover: #7ADFA0;
+
+    --text-main: #C7E8D2;
+    --text-muted: #5F8C6D;
+
+    --border-color: #2C4A35;
+    --shadow-color: rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* ---- Manual override via the toggle button ----
+   [data-theme] on <html> wins over prefers-color-scheme,
+   so the button always has the final say. */
+html[data-theme="light"] {
+  --bg-color: #E8DCC0;
+  --panel-bg: #F5ECD7;
+  --card-bg: #EFE2C4;
+  --control-bg: #E2D3AE;
+  --accent-color: #B5651D;
+  --accent-hover: #8F4E16;
+  --detect-color: #B5651D;
+  --detect-hover: #8F4E16;
+  --danger-color: #B23A2E;
+  --danger-hover: #8C2C22;
+  --success-color: #3F6B3F;
+  --success-hover: #2F502F;
+  --text-main: #2B2417;
+  --text-muted: #6B5D42;
+  --border-color: #2B2417;
+  --shadow-color: rgba(43, 36, 23, 0.9);
+}
+
+html[data-theme="dark"] {
+  --bg-color: #0A120C;
+  --panel-bg: #101C13;
+  --card-bg: #132218;
+  --control-bg: #1B2E20;
+  --accent-color: #4FCB7C;
+  --accent-hover: #7ADFA0;
+  --detect-color: #4FCB7C;
+  --detect-hover: #7ADFA0;
+  --danger-color: #E8A33D;
+  --danger-hover: #F2BC66;
+  --success-color: #4FCB7C;
+  --success-hover: #7ADFA0;
+  --text-main: #C7E8D2;
+  --text-muted: #5F8C6D;
+  --border-color: #2C4A35;
+  --shadow-color: rgba(0, 0, 0, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Courier New", "VT323", "Consolas", monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+/* CRT scanline overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 999999999;
+  opacity: 0.35;
+}
+
+/* ================= SHELL ================= */
+
+.app-container {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  padding: 24px;
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 24px;
+  padding-top: 40px;
+}
+
+.theme-toggle-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  background-color: var(--control-bg);
+  background-image: none;
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .theme-toggle-btn:hover { background-color: var(--border-color); }
+}
+.theme-toggle-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow-color); }
+
+.theme-svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-main);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#themeIconMoon { fill: var(--text-main) !important; stroke: none; }
+#themeIconSun { stroke: var(--text-main) !important; }
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  margin-top: 8px;
+  background-color: var(--control-bg);
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge.connected { background-color: rgba(28, 138, 63, 0.14); color: var(--success-color); }
+.badge.disconnected { background-color: rgba(220, 59, 44, 0.12); color: var(--danger-color); }
+
+@media (prefers-color-scheme: dark) {
+  .badge.connected { background-color: rgba(48, 209, 88, 0.16); }
+  .badge.disconnected { background-color: rgba(255, 69, 58, 0.16); }
+}
+html[data-theme="dark"] .badge.connected { background-color: rgba(48, 209, 88, 0.16); }
+html[data-theme="dark"] .badge.disconnected { background-color: rgba(255, 69, 58, 0.16); }
+
+/* ================= FORM / LOBBY ================= */
+
+.section-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input[type="text"] {
+  background-color: var(--control-bg);
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+  padding: 12px 14px;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+}
+input[type="text"]:focus {
+  border-color: var(--accent-color);
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--accent-color);
+  color: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  padding: 11px 16px;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+}
+button:hover { background-color: var(--accent-hover); }
+button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow-color); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+button.danger { background-color: var(--danger-color); }
+button.danger:hover { background-color: var(--danger-hover); }
+
+button.detect-btn { background-color: var(--detect-color); }
+button.detect-btn:hover { background-color: var(--detect-hover); }
+button.detect-btn.active { background-color: var(--detect-hover); }
+
+.peer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.peer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--card-bg);
+  padding: 12px 14px;
+  border-radius: 2px;
+  border: 2px solid var(--border-color);
+}
+
+.peer-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hidden { display: none !important; }
+
+/* ================= DETECTION CARD (in-panel, lobby-side usage) ================= */
+
+.detection-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  padding: 16px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.detection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detection-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detection-icon { font-size: 1.05rem; }
+
+.detection-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.detection-badge {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--accent-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--accent-color);
+}
+.detection-badge.live {
+  border-color: var(--success-color);
+  background: transparent;
+  color: var(--success-color);
+}
+@media (prefers-color-scheme: dark) {
+  .detection-badge { background: rgba(74, 156, 255, 0.16); }
+  .detection-badge.live { background: rgba(48, 209, 88, 0.16); }
+}
+html[data-theme="dark"] .detection-badge { background: rgba(74, 156, 255, 0.16); }
+html[data-theme="dark"] .detection-badge.live { background: rgba(48, 209, 88, 0.16); }
+
+.detection-initial-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pulse-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  animation: pulse-ring-anim 1.6s infinite ease-in-out;
+}
+@keyframes pulse-ring-anim {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.detection-scores-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.score-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.score-item { display: flex; flex-direction: column; }
+.score-item.real { align-items: flex-start; }
+.score-item.ai { align-items: flex-end; }
+
+.score-name {
+  font-size: calc(1.0rem + 2px);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.score-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--text-main);
+}
+.score-item.real .score-val { color: var(--success-color); }
+.score-item.ai .score-val { color: var(--danger-color); }
+
+.confidence-bar-container {
+  width: 100%;
+  height: 10px;
+  background-color: var(--control-bg);
+  border-radius: 999px;
+  display: flex;
+  overflow: hidden;
+}
+.confidence-bar { height: 100%; transition: width 0.4s ease; }
+.real-bar { background-color: var(--success-color); }
+.ai-bar { background-color: var(--danger-color); }
+
+.detection-footer { text-align: center; }
+.chunks-info { font-size: 0.72rem; color: var(--text-muted); }
+
+/* =========================================================
+   INCOMING CALL — full screen
+   ========================================================= */
+
+.incoming-call-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  z-index: 999999;
+}
+.incoming-call-overlay.hidden { display: none; }
+
+.incoming-call-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.incoming-caller-name {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  color: var(--text-main);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.incoming-call-label {
+  position: absolute;
+  top: calc(18% + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: clamp(15px, 2vw, 19px);
+  letter-spacing: 1px;
+}
+
+.incoming-call-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(80px, 12vw, 160px);
+}
+
+.incoming-action {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+.incoming-action:active { transform: scale(0.94); opacity: 0.85; }
+
+.decline-action { background: var(--danger-color); }
+.accept-action { background: var(--success-color); }
+
+.call-svg {
+  width: 30px;
+  height: 30px;
+  fill: #FFFFFF;
+}
+.decline-svg { transform: rotate(-45deg); }
+.accept-svg { transform: rotate(135deg); }
+
+.incoming-action-labels {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(110px, 16vw, 190px);
+  color: var(--text-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .incoming-caller-name { top: 17%; font-size: 32px; }
+  .incoming-call-label { top: calc(17% + 46px); font-size: 16px; }
+  .incoming-call-actions { bottom: 16%; gap: 90px; }
+  .incoming-action { width: 70px; height: 70px; min-width: 70px; min-height: 70px; }
+  .incoming-action-labels { bottom: 10%; gap: 100px; font-size: 14px; }
+}
+
+/* =========================================================
+   ACTIVE CALL — full screen
+   ========================================================= */
+
+#callView.active-call-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--bg-color);
+  overflow: hidden;
+  z-index: 999998;
+}
+#callView.active-call-screen.hidden { display: none; }
+
+#callView .active-call-header {
+  position: absolute;
+  top: 6vh;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+#callView .active-caller-avatar {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-color);
+  color: var(--panel-bg);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+#callView .active-call-header h2 {
+  color: var(--text-main);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#callView .active-call-status {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+#callView .active-call-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-color);
+}
+
+#callView .active-detection-card {
+  position: absolute;
+  top: 33vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(700px, 82vw);
+  padding: 20px;
+  background: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+#callView .active-detection-card .detection-title { color: var(--text-main); }
+#callView .active-detection-card .detection-initial-state { color: var(--text-muted); }
+#callView .active-detection-card .pulse-ring { background-color: var(--accent-color); }
+
+.ai-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 2px;
+  background: transparent;
+  border: 2px solid var(--danger-color);
+  color: var(--text-main);
+}
+@media (prefers-color-scheme: dark) {
+  .ai-warning { background: rgba(255, 69, 58, 0.14); }
+}
+html[data-theme="dark"] .ai-warning { background: rgba(255, 69, 58, 0.14); }
+.ai-warning-icon { font-size: 18px; }
+.ai-warning strong { display: block; font-size: 14px; font-weight: 700; color: var(--danger-color); }
+.ai-warning span:last-child { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+
+/* Controls */
+
+#callView .call-control-area {
+  position: absolute;
+  left: 50%;
+  bottom: 4vh;
+  transform: translateX(-50%);
+  width: min(700px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#callView .call-control-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 35px;
+  margin: 0 0 50px;
+}
+
+#callView .call-control-btn {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  min-height: 62px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--control-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#callView .call-control-btn.active { background: var(--accent-color); }
+#callView .call-control-btn.active .control-svg { fill: #FFFFFF; }
+
+#callView .control-svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--text-main);
+}
+
+#callView .control-label {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#callView .bottom-call-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+#callView .stop-detection-control {
+  width: 180px;
+  padding: 12px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  background: var(--danger-color);
+  color: var(--panel-bg);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  font-family: inherit;
+}
+
+#callView .hangup-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#callView .hangup-control {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  min-height: 68px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--danger-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#callView .hangup-svg {
+  width: 28px;
+  height: 28px;
+  fill: #FFFFFF;
+  transform: rotate(135deg);
+}
+
+#callView .hangup-label {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  #callView .active-call-header { top: 5vh; }
+  #callView .active-caller-avatar { width: 60px; height: 60px; font-size: 25px; }
+  #callView .active-call-header h2 { font-size: 28px; }
+  #callView .active-detection-card { top: 35vh; width: 88vw; padding: 16px; }
+  #callView .call-control-area { width: 94vw; bottom: 3vh; }
+  #callView .call-control-row { gap: 16px; margin-bottom: 44px; }
+  #callView .call-control-btn { width: 54px; height: 54px; min-width: 54px; min-height: 54px; }
+  #callView .control-svg { width: 21px; height: 21px; }
+  #callView .stop-detection-control { width: 160px; padding: 11px 16px; }
+  #callView .hangup-control { width: 60px; height: 60px; min-width: 60px; min-height: 60px; }
+  #callView .hangup-svg { width: 25px; height: 25px; }
+}
+
+/* Bold secondary/descriptive text to match the subtitle */
+.status-text,
+.chunks-info,
+.detection-initial-state,
+.score-name,
+.control-label,
+.hangup-label,
+.incoming-call-label,
+.ai-warning span:last-child,
+.peer-name,
+#callView .active-call-status {
+  font-weight: 700;
+}
